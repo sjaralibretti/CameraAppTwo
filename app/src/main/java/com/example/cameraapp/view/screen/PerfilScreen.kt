@@ -64,6 +64,16 @@ fun PerfilScreen(viewModel: PerfilViewModel) {
         )
     }
 
+    val requestCameraPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            val uri = createImageUri(context)
+            cameraUri = uri
+            takePictureLauncher.launch(uri)
+        }
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -90,7 +100,7 @@ fun PerfilScreen(viewModel: PerfilViewModel) {
                         takePictureLauncher.launch(uri)
                     }
                     else -> {
-
+                        requestCameraPermission.launch(Manifest.permission.CAMERA)
                     }
                 }
             }) {
